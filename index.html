@@ -72,6 +72,18 @@
     .badge span { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
     @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
 
+    .avatar-wrap {
+      width: 110px; height: 110px; border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      margin: 0 auto 1.6rem;
+    }
+    .avatar-wrap img {
+      width: 100%; height: 100%; border-radius: 50%;
+      object-fit: cover; object-position: center top;
+      border: 3px solid var(--bg);
+    }
+
     h1 {
       font-size: clamp(2.6rem, 6vw, 4.5rem);
       font-weight: 800;
@@ -254,6 +266,7 @@
 
 <!-- HERO -->
 <div class="hero">
+  <div class="avatar-wrap"><img src="rk.jpg" alt="Roshan Karkera" /></div>
   <div class="badge"><span></span> Open to Werkstudent &amp; Internship Roles</div>
   <h1>Roshan Karkera<br/><span class="highlight">AI &amp; Data Engineer</span></h1>
   <p class="hero-sub">
