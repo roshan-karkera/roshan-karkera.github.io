@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roshan Karkera – AI & Data Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080808;
+      --surface: #111111;
+      --border: rgba(255,255,255,0.07);
+      --accent: #4f8eff;
+      --accent2: #a78bfa;
+      --text: #e8e8e8;
+      --muted: #888;
+      --subtle: #333;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 60px;
+      background: rgba(8,8,8,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .logo { font-weight: 700; font-size: 1rem; letter-spacing: -0.02em; color: var(--text); text-decoration: none; }
+    nav .links { display: flex; gap: 2rem; }
+    nav .links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+    nav .links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(79,142,255,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      border: 1px solid rgba(79,142,255,0.3);
+      background: rgba(79,142,255,0.06);
+      color: var(--accent);
+      font-size: 0.75rem; font-weight: 500;
+      padding: 0.3rem 0.85rem; border-radius: 99px;
+      margin-bottom: 1.8rem;
+      letter-spacing: 0.04em;
+    }
+    .badge span { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+
+    h1 {
+      font-size: clamp(2.6rem, 6vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+    h1 .highlight {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.1rem; color: var(--muted); max-width: 560px;
+      margin: 0 auto 2.5rem;
+      font-weight: 400;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.65rem 1.4rem; border-radius: 8px;
+      font-size: 0.875rem; font-weight: 500; text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover { background: #6b9fff; }
+    .btn-ghost {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 4rem;
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+    }
+    .stat { text-align: center; }
+    .stat .num { font-size: 1.6rem; font-weight: 700; color: var(--text); letter-spacing: -0.03em; }
+    .stat .label { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* SECTIONS */
+    section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+    .sec-label {
+      font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent); font-weight: 600; margin-bottom: 0.6rem;
+    }
+    .sec-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700;
+      letter-spacing: -0.03em; margin-bottom: 0.6rem;
+    }
+    .sec-desc { color: var(--muted); font-size: 0.95rem; max-width: 520px; margin-bottom: 3rem; }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.75rem;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .project-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(79,142,255,0.04), transparent 60%);
+      opacity: 0; transition: opacity 0.3s; pointer-events: none;
+    }
+    .project-card:hover { border-color: rgba(79,142,255,0.3); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+    .project-card:hover::before { opacity: 1; }
+
+    .project-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; margin-bottom: 1rem;
+    }
+    .project-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+    .project-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.2rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      font-size: 0.7rem; font-weight: 500; padding: 0.2rem 0.6rem; border-radius: 5px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--muted);
+    }
+    .tag.accent { background: rgba(79,142,255,0.1); border-color: rgba(79,142,255,0.25); color: var(--accent); }
+
+    .project-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .metric {
+      font-size: 0.75rem; color: #4ade80; font-weight: 500;
+      background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.2);
+      padding: 0.2rem 0.55rem; border-radius: 5px;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem;
+    }
+    .skill-group {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem;
+    }
+    .skill-group h4 { font-size: 0.8rem; font-weight: 600; color: var(--accent); margin-bottom: 0.9rem; letter-spacing: 0.05em; text-transform: uppercase; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .skill-tag {
+      font-size: 0.78rem; padding: 0.22rem 0.65rem; border-radius: 6px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: #ccc;
+    }
+
+    /* TIMELINE */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 1px; background: var(--border);
+    }
+    .tl-item { position: relative; margin-bottom: 2.5rem; }
+    .tl-dot {
+      position: absolute; left: -2.4rem; top: 0.3rem;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--bg);
+      box-shadow: 0 0 0 3px rgba(79,142,255,0.2);
+    }
+    .tl-date { font-size: 0.75rem; color: var(--accent); font-weight: 600; margin-bottom: 0.2rem; letter-spacing: 0.03em; }
+    .tl-title { font-size: 1rem; font-weight: 600; margin-bottom: 0.15rem; }
+    .tl-company { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.4rem; }
+    .tl-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    /* CONTACT */
+    .contact-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 3rem; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .contact-box::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 50% 0%, rgba(79,142,255,0.07), transparent 70%);
+      pointer-events: none;
+    }
+    .contact-box h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.6rem; letter-spacing: -0.03em; }
+    .contact-box p { color: var(--muted); margin-bottom: 2rem; }
+    .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.8rem;
+    }
+
+    /* DIVIDER */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    /* FADE IN */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 640px) {
+      nav .links { display: none; }
+      .hero-stats { gap: 1.5rem; }
+      .contact-box { padding: 2rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">RK</a>
+  <div class="links">
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge"><span></span> Open to Werkstudent &amp; Internship Roles</div>
+  <h1>Roshan Karkera<br/><span class="highlight">AI &amp; Data Engineer</span></h1>
+  <p class="hero-sub">
+    Building enterprise LLM applications, RAG systems, and intelligent data platforms.
+    3+ years shipping production AI at Jio Platforms.
+    M.Sc. IIS at FAU Erlangen-Nürnberg.
+  </p>
+  <div class="hero-btns">
+    <a class="btn btn-primary" href="https://www.linkedin.com/in/roshan-karkera/" target="_blank">LinkedIn</a>
+    <a class="btn btn-ghost" href="mailto:roshan.karkera@fau.de">Email Me</a>
+    <a class="btn btn-ghost" href="https://github.com/roshan-karkera" target="_blank">GitHub</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="num">3+</div><div class="label">Years Experience</div></div>
+    <div class="stat"><div class="num">500+</div><div class="label">Enterprise Users Served</div></div>
+    <div class="stat"><div class="num">3</div><div class="label">Production AI Systems</div></div>
+    <div class="stat"><div class="num">50K+</div><div class="label">Doc Chunks Indexed</div></div>
+  </div>
+</div>
+
+<hr class="divider" />
+
+<!-- PROJECTS -->
+<section id="projects" class="fade-in">
+  <div class="sec-label">Work</div>
+  <h2 class="sec-title">Enterprise AI Projects</h2>
+  <p class="sec-desc">Production systems built and deployed at Jio Platforms, serving real business users across HR, Finance, Operations, and Retail.</p>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-icon">⚡</div>
+      <div class="project-meta">
+        <span></span>
+        <span class="metric">90 min → &lt;10 min</span>
+      </div>
+      <h3>Enterprise AI Text-to-SQL</h3>
+      <p>LLM-powered natural language interface over enterprise HR databases, enabling 500+ users to query workforce data without writing SQL. Evaluated and monitored with MLflow.</p>
+      <div class="tags">
+        <span class="tag accent">Azure OpenAI</span>
+        <span class="tag accent">LangChain</span>
+        <span class="tag">SAP HANA</span>
+        <span class="tag">MLflow</span>
+        <span class="tag">Azure Databricks</span>
+        <span class="tag">Python</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🔍</div>
+      <div class="project-meta">
+        <span></span>
+        <span class="metric">100+ daily users</span>
+      </div>
+      <h3>Enterprise Knowledge Retrieval Platform</h3>
+      <p>Production RAG system enabling retrieval from 50,000+ document chunks across structured and unstructured knowledge sources, with daily MLflow quality monitoring.</p>
+      <div class="tags">
+        <span class="tag accent">RAG</span>
+        <span class="tag accent">LangChain</span>
+        <span class="tag">Vector Search</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">MLflow</span>
+        <span class="tag">Embeddings</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🤖</div>
+      <div class="project-meta">
+        <span></span>
+        <span class="metric">2–3 hrs → 20 sec</span>
+      </div>
+      <h3>Enterprise Multi-Agent AI Platform</h3>
+      <p>POC-to-production multi-agent system for enterprise analytics surveillance across 4 business verticals, automating audit verification using Google ADK and MongoDB MCP servers.</p>
+      <div class="tags">
+        <span class="tag accent">Google ADK</span>
+        <span class="tag accent">Multi-Agent</span>
+        <span class="tag">MCP</span>
+        <span class="tag">MongoDB</span>
+        <span class="tag">Tool Calling</span>
+        <span class="tag">Python</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🏗️</div>
+      <div class="project-meta">
+        <span></span>
+        <span class="metric">8+ enterprise systems</span>
+      </div>
+      <h3>Enterprise Data Pipeline &amp; Validation Platform</h3>
+      <p>Scalable data engineering pipelines integrating SAP HANA, Azure Data Lake, BigQuery, and Databricks with automated validation, quality checks, and documentation at each stage.</p>
+      <div class="tags">
+        <span class="tag accent">Apache Kafka</span>
+        <span class="tag accent">Apache Airflow</span>
+        <span class="tag">dbt</span>
+        <span class="tag">Azure Databricks</span>
+        <span class="tag">BigQuery</span>
+        <span class="tag">SAP HANA</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SKILLS -->
+<section id="skills" class="fade-in">
+  <div class="sec-label">Technical</div>
+  <h2 class="sec-title">Skills</h2>
+  <p class="sec-desc">Technologies used in production across enterprise AI and data engineering projects.</p>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <h4>AI &amp; LLM Engineering</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span><span class="skill-tag">Azure OpenAI</span><span class="skill-tag">LangChain</span>
+        <span class="skill-tag">RAG</span><span class="skill-tag">Prompt Engineering</span><span class="skill-tag">MLflow</span>
+        <span class="skill-tag">Google ADK</span><span class="skill-tag">Embeddings</span><span class="skill-tag">MCP</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>Data Engineering</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Apache Kafka</span><span class="skill-tag">Apache Airflow</span><span class="skill-tag">dbt</span>
+        <span class="skill-tag">Azure Databricks</span><span class="skill-tag">PySpark</span><span class="skill-tag">pandas</span>
+        <span class="skill-tag">Delta Lake</span><span class="skill-tag">SQL</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>Cloud &amp; Infrastructure</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Azure Data Lake</span><span class="skill-tag">Azure DevOps</span><span class="skill-tag">GCP</span>
+        <span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span><span class="skill-tag">FastAPI</span>
+        <span class="skill-tag">REST APIs</span><span class="skill-tag">Git</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>Databases</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">SAP HANA</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">MongoDB</span>
+        <span class="skill-tag">Google BigQuery</span><span class="skill-tag">MS SQL</span><span class="skill-tag">Oracle</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- EXPERIENCE -->
+<section id="experience" class="fade-in">
+  <div class="sec-label">Career</div>
+  <h2 class="sec-title">Experience</h2>
+  <p class="sec-desc">From internships to enterprise AI engineering.</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Oct 2025 – Present</div>
+      <div class="tl-title">M.Sc. International Information Systems</div>
+      <div class="tl-company">FAU Erlangen-Nürnberg · Nuremberg, Germany</div>
+      <div class="tl-desc">Specialisation in AI, Data Engineering &amp; Enterprise Systems. EQF Level 7 · 120 ECTS.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Jul 2022 – Oct 2025</div>
+      <div class="tl-title">AI &amp; Data Engineer</div>
+      <div class="tl-company">Jio Platforms Limited · Navi Mumbai, India</div>
+      <div class="tl-desc">Designed and deployed enterprise LLM applications, RAG systems, multi-agent platforms, and data pipelines serving 500+ business users across HR, Finance, Operations, and Retail.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Jun 2021</div>
+      <div class="tl-title">Data Science &amp; Business Analytics Intern</div>
+      <div class="tl-company">The Sparks Foundation · Remote</div>
+      <div class="tl-desc">Analysed real-world datasets using Python and pandas, producing data-driven reports for stakeholder decision-making.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Jan 2021 – Feb 2021</div>
+      <div class="tl-title">Python Developer Intern</div>
+      <div class="tl-company">Swabhav Techlabs · Mumbai, India</div>
+      <div class="tl-desc">Developed Python programs covering algorithmic problem-solving and data structures.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Jul 2018 – Jun 2022</div>
+      <div class="tl-title">B.E. Computer Science</div>
+      <div class="tl-company">Vidyalankar Institute of Technology · Mumbai, India</div>
+      <div class="tl-desc">EQF Level 6 · Computer Science &amp; Information Technology.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CONTACT -->
+<section id="contact" class="fade-in">
+  <div class="contact-box">
+    <div class="sec-label" style="margin-bottom:0.8rem;">Get In Touch</div>
+    <h2>Open to Opportunities</h2>
+    <p>Available for Werkstudent and Internship roles in AI, Data Engineering, and Enterprise Analytics in Germany.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:roshan.karkera@fau.de">roshan.karkera@fau.de</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/roshan-karkera/" target="_blank">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/roshan-karkera" target="_blank">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Roshan Karkera · Nuremberg, Germany · Built with HTML &amp; CSS</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
